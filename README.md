@@ -80,13 +80,19 @@ AquaSouss/
 
 | Tableau de bord Administrateur | Vue Technicien (Demande & Droits) |
 | :---: | :---: |
-| ![Dashboard Admin](./assets/dashboard-admin.png) | ![Vue Technicien](./assets/vue-technicien.png) |
+| ![Dashboard Admin](assets/Screenshots/AquaSouss_Interface_Admin.png) | ![Vue Technicien](assets/Screenshots/AquaSouss_Interface_User.png) |
+
+| Pilotage Irrigation (Admin) | Historique & Suivi |
+| :---: | :---: |
+| ![Irrigation Admin](assets/Screenshots/AquaSouss_Admin_irrigation.png) | ![Historique](assets/Screenshots/AquaSouss_Historique.png) |
 
 | Assistant Mosa3id (Darija — Lecture seule) | Circuit Embarqué ESP32 (Wokwi V8) |
 | :---: | :---: |
-| ![Chatbot Darija](./assets/chatbot-darija.png) | ![Wokwi V8](./assets/wokwi-circuit.png) |
+| ![Chatbot Darija](assets/Screenshots/AquaSouss_Interface_Mosa3id_AquaSouss.png) | ![Wokwi V8](assets/AquaSouss_wokwi-v8_prototype.png) |
 
----
+| Écran d'Authentification | Architecture Globale (IoT & SaaS) |
+| :---: | :---: |
+| ![Authentification](assets/Screenshots/AquaSouss_Authentification.png) | ![Architecture AquaSouss](assets/AquaSouss_Architecture.jpeg) |
 
 ## 🚀 Guide Complet d'Installation et de Lancement (Local)
 
