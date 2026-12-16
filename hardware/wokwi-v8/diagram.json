@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "author": "AquaSouss",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ili9341", "id": "tft", "top": -150, "left": 300, "rotate": 90, "attrs": {} },
+    { "type": "chip-radio", "id": "radio", "top": 160, "left": 260, "attrs": {} },
+    {
+      "type": "chip-station",
+      "id": "s1",
+      "top": 220,
+      "left": 480,
+      "attrs": { "minutes": "30", "humidity": "38", "battery": "100", "stuck": "0", "local": "0" }
+    },
+    { "type": "wokwi-led", "id": "ev1", "top": 220, "left": 730, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 220, "left": 650, "attrs": { "value": "220" } },
+    {
+      "type": "chip-station",
+      "id": "s2",
+      "top": 340,
+      "left": 480,
+      "attrs": { "minutes": "45", "humidity": "23", "battery": "100", "stuck": "0", "local": "0" }
+    },
+    { "type": "wokwi-led", "id": "ev2", "top": 340, "left": 730, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 340, "left": 650, "attrs": { "value": "220" } },
+    {
+      "type": "chip-station",
+      "id": "s3",
+      "top": 460,
+      "left": 480,
+      "attrs": { "minutes": "60", "humidity": "44", "battery": "100", "stuck": "0", "local": "0" }
+    },
+    { "type": "wokwi-led", "id": "ev3", "top": 460, "left": 730, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 460, "left": 650, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "pm", "top": 330, "left": 100, "attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor", "id": "rp", "top": 280, "left": 100, "attrs": { "value": "220" } },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "start",
+      "top": 350,
+      "left": -150,
+      "attrs": { "color": "green", "label": "OK" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "stop",
+      "top": 350,
+      "left": -80,
+      "attrs": { "color": "red", "label": "STOP" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "fault",
+      "top": 350,
+      "left": -10,
+      "attrs": { "color": "yellow", "label": "RETOUR" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "next",
+      "top": -100,
+      "left": -250,
+      "attrs": { "label": "NEXT", "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pullnext",
+      "top": -160,
+      "left": -250,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "plus",
+      "top": -100,
+      "left": -170,
+      "attrs": { "label": "PLUS", "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pullplus",
+      "top": -160,
+      "left": -170,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "minus",
+      "top": -100,
+      "left": -90,
+      "attrs": { "label": "MINUS", "color": "blue" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pullminus",
+      "top": -160,
+      "left": -90,
+      "attrs": { "value": "10000" }
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "tft:VCC", "green", [] ],
+    [ "esp:GND.1", "tft:GND", "green", [] ],
+    [ "esp:D15", "tft:CS", "green", [] ],
+    [ "esp:D2", "tft:D/C", "green", [] ],
+    [ "esp:D23", "tft:MOSI", "green", [] ],
+    [ "esp:D18", "tft:SCK", "green", [] ],
+    [ "esp:D19", "tft:MISO", "green", [] ],
+    [ "esp:D25", "radio:CMD1", "orange", [] ],
+    [ "radio:ACK1", "esp:D32", "orange", [] ],
+    [ "radio:TX1", "s1:RX", "orange", [] ],
+    [ "s1:ACK", "radio:RX1", "orange", [] ],
+    [ "s1:VALVE", "r1:1", "green", [] ],
+    [ "r1:2", "ev1:A", "green", [] ],
+    [ "ev1:C", "esp:GND.1", "black", [] ],
+    [ "esp:D26", "radio:CMD2", "orange", [] ],
+    [ "radio:ACK2", "esp:D33", "orange", [] ],
+    [ "radio:TX2", "s2:RX", "orange", [] ],
+    [ "s2:ACK", "radio:RX2", "orange", [] ],
+    [ "s2:VALVE", "r2:1", "green", [] ],
+    [ "r2:2", "ev2:A", "green", [] ],
+    [ "ev2:C", "esp:GND.1", "black", [] ],
+    [ "esp:D27", "radio:CMD3", "orange", [] ],
+    [ "radio:ACK3", "esp:D34", "orange", [] ],
+    [ "radio:TX3", "s3:RX", "orange", [] ],
+    [ "s3:ACK", "radio:RX3", "orange", [] ],
+    [ "s3:VALVE", "r3:1", "green", [] ],
+    [ "r3:2", "ev3:A", "green", [] ],
+    [ "ev3:C", "esp:GND.1", "black", [] ],
+    [ "esp:D14", "radio:ENABLE", "green", [] ],
+    [ "esp:D21", "rp:1", "green", [] ],
+    [ "rp:2", "pm:A", "green", [] ],
+    [ "pm:C", "esp:GND.1", "black", [] ],
+    [ "esp:D13", "start:1.l", "green", [] ],
+    [ "start:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:D4", "stop:1.l", "green", [] ],
+    [ "stop:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:D22", "fault:1.l", "green", [] ],
+    [ "fault:2.l", "esp:GND.1", "black", [] ],
+    [ "esp:D35", "next:1.l", "green", [] ],
+    [ "next:2.l", "esp:GND.1", "black", [] ],
+    [ "pullnext:1", "esp:D35", "green", [] ],
+    [ "pullnext:2", "esp:3V3", "red", [] ],
+    [ "esp:VP", "plus:1.l", "green", [] ],
+    [ "plus:2.l", "esp:GND.1", "black", [] ],
+    [ "pullplus:1", "esp:VP", "green", [] ],
+    [ "pullplus:2", "esp:3V3", "red", [] ],
+    [ "esp:VN", "minus:1.l", "green", [] ],
+    [ "minus:2.l", "esp:GND.1", "black", [] ],
+    [ "pullminus:1", "esp:VN", "green", [] ],
+    [ "pullminus:2", "esp:3V3", "red", [] ]
+  ],
+  "dependencies": {}
+}

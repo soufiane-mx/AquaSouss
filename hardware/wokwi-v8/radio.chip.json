@@ -1,0 +1,20 @@
+{
+  "name": "radio",
+  "author": "AquaSouss",
+  "pins": [
+    "CMD1",
+    "CMD2",
+    "CMD3",
+    "ENABLE",
+    "TX1",
+    "TX2",
+    "TX3",
+    "RX1",
+    "RX2",
+    "RX3",
+    "ACK1",
+    "ACK2",
+    "ACK3"
+  ],
+  "controls": []
+}
